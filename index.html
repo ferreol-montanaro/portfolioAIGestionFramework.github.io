@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIgestionFramework — orchestrateur d'agents IA avec mémoire persistante, lisible et sous contrôle. Démos 100% locales.">
+  <title>AIgestionFramework — mémoire IA vivante, lisible, sous contrôle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon-robot.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-nav" role="banner">
+    <a class="nav-brand" href="#hero">AI<span>gestion</span>Framework</a>
+    <p class="nav-progress" id="nav-progress" aria-live="polite" hidden>Scène —</p>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" id="nav-toggle">Menu</button>
+    <nav aria-label="Sections">
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#acte-voir">Démos</a></li>
+        <li><a href="#acte-comprendre">Comprendre</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#contact" class="nav-links__cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <details class="profile-orbit" id="profile-orbit">
+    <summary class="profile-orbit__toggle" aria-label="Afficher le profil et les contacts">
+      <span class="profile-orbit__status" aria-hidden="true"></span>
+      <span class="profile-orbit__initials">FM</span>
+    </summary>
+    <div class="profile-orbit__panel">
+      <p class="profile-orbit__eyebrow">Profil</p>
+      <p class="profile-orbit__name">Ferréol MONTANARO</p>
+      <div class="profile-orbit__links">
+        <a href="mailto:ferreol.mnt@gmail.com">ferreol.mnt@gmail.com</a>
+        <a href="https://linkedin.com/in/ferreol-montanaro" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+      <div class="profile-orbit__studies">
+        <p class="profile-orbit__studies-title">Etudes</p>
+        <article class="profile-study">
+          <div class="profile-study__head">
+            <a class="profile-study__logo-link" href="https://www.iut-blagnac.fr/fr/formations/but-rt" target="_blank" rel="noreferrer" aria-label="Ouvrir la formation BUT Reseaux et Telecoms">
+              <img class="profile-study__logo" src="assets/images/logo-rt.svg" alt="Logo R&T" loading="lazy">
+            </a>
+            <div class="profile-study__copy">
+              <p class="profile-study__degree">BUT</p>
+              <p class="profile-study__name"><a href="https://www.iut-blagnac.fr/fr/formations/but-rt" target="_blank" rel="noreferrer">Reseaux et Telecoms</a></p>
+            </div>
+          </div>
+          <p class="profile-study__meta">Specialite cybersecurite</p>
+          <p class="profile-study__school">IUT de Toulouse-Blagnac, UT2J</p>
+        </article>
+        <article class="profile-study">
+          <div class="profile-study__head">
+            <a class="profile-study__logo-link" href="https://iae.univ-lyon3.fr/licence-management-des-equipes-qualite-et-developpement-durable-meq2d-en-alternance-3" target="_blank" rel="noreferrer" aria-label="Ouvrir la formation Licence Management, Qualite et Developpement Durable">
+              <img class="profile-study__logo" src="assets/images/logo-iae.svg" alt="Logo IAE" loading="lazy">
+            </a>
+            <div class="profile-study__copy">
+              <p class="profile-study__degree">Licence</p>
+              <p class="profile-study__name"><a href="https://iae.univ-lyon3.fr/licence-management-des-equipes-qualite-et-developpement-durable-meq2d-en-alternance-3" target="_blank" rel="noreferrer">Management, Qualite et Developpement Durable</a></p>
+            </div>
+          </div>
+          <p class="profile-study__school">IAELyon, LYON3</p>
+        </article>
+        <article class="profile-study">
+          <div class="profile-study__head">
+            <a class="profile-study__logo-link" href="https://taltech.ee/en/masters-programmes/technology-governance-and-sustainability" target="_blank" rel="noreferrer" aria-label="Ouvrir la formation Master Technology Governance and Sustainability">
+              <img class="profile-study__logo" src="assets/images/logo-taltech.svg" alt="Logo TalTech" loading="lazy">
+            </a>
+            <div class="profile-study__copy">
+              <p class="profile-study__degree">Master <span class="profile-study__year">Rentrée 2026</span></p>
+              <p class="profile-study__name"><a href="https://taltech.ee/en/masters-programmes/technology-governance-and-sustainability" target="_blank" rel="noreferrer">Technology Governance &amp; Sustainability</a></p>
+            </div>
+          </div>
+          <p class="profile-study__meta">Dept. Ragnar Nurkse</p>
+          <p class="profile-study__school">TalTech, Estonie</p>
+        </article>
+      </div>
+    </div>
+  </details>
+
+  <main id="contenu">
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <video id="hero-video" muted loop playsinline preload="metadata" poster="assets/video/frames/frame-canvas.webp">
+          <source src="assets/video/hero-loop.mp4" type="video/mp4">
+        </video>
+        <div class="hero__veil"></div>
+      </div>
+      <div class="hero__content">
+        <p class="hero__brand">AI<span>gestion</span>Framework</p>
+        <h1 class="hero__title" id="hero-title">Une mémoire IA vivante, lisible, et sous contrôle</h1>
+        <p class="hero__sub">Orchestrateur d’agents IA optimisé, économe, et totalement transparent.</p>
+        <a class="badge" href="#workspace-video">Démos 100% locales — 1 seule carte graphique</a>
+        <a class="hero__cta" href="#acte-voir">En savoir plus</a>
+      </div>
+    </section>
+
+    <!-- ===== ACTE I — Voir ===== -->
+    <div id="acte-voir" class="act act--voir" data-act="voir">
+      <p class="act__label">Acte I — Voir</p>
+
+      <!-- S1 Constat -->
+      <section class="scene" id="scene-constat" data-scene="1" data-scene-label="Memoire" aria-labelledby="scene-constat-title">
+        <div class="scene__text">
+          <p class="scene__kicker">01</p>
+          <h2 class="scene__title" id="scene-constat-title">Le vrai blocage n’est pas le modèle, c’est la mémoire</h2>
+          <p>
+            Aujourd’hui, beaucoup d’IA savent répondre.
+            Mais ce qu’elles produisent reste souvent <strong>isolé, peu réutilisable et vite perdu</strong>.
+          </p>
+          <p>
+            Pour une direction, un manager ou un pilote, cela veut dire peu de capitalisation,
+            peu de confiance, et presque aucun moyen de corriger proprement ce qui doit l’être.
+          </p>
+          <p class="scene__bridge">
+            AIgestionFramework répond à ce point précis&nbsp;: une mémoire active,
+            utilisée à chaque réponse, lisible par l’humain, modifiable et traçable jusqu’à la preuve.
+          </p>
+        </div>
+        <div class="scene__media">
+          <div class="solution-diagram" role="img" aria-label="Schéma montrant le passage d'une IA classique à AIgestionFramework avec mémoire active, agents et preuve">
+            <div class="solution-diagram__step solution-diagram__step--problem">
+              <p class="solution-diagram__eyebrow">IA classique</p>
+              <div class="solution-diagram__card">
+                <p class="solution-diagram__line">Question</p>
+                <p class="solution-diagram__arrow" aria-hidden="true">→</p>
+                <p class="solution-diagram__line">Réponse</p>
+              </div>
+              <div class="solution-diagram__tags" aria-label="Limites">
+                <span>Réponse isolée</span>
+                <span>Pas de mémoire utile</span>
+                <span>Boîte noire</span>
+              </div>
+            </div>
+            <div class="solution-diagram__flow" aria-hidden="true"><span></span></div>
+            <div class="solution-diagram__step solution-diagram__step--core">
+              <p class="solution-diagram__eyebrow">AIgestionFramework</p>
+              <div class="solution-diagram__core">
+                <p class="solution-diagram__core-title">Mémoire active</p>
+                <p class="solution-diagram__core-text">Utilisée à chaque réponse, pas stockée “au cas où”.</p>
+              </div>
+              <div class="solution-diagram__tags solution-diagram__tags--positive" aria-label="Propriétés clés">
+                <span>Lisible</span>
+                <span>Corrigeable</span>
+                <span>Traçable</span>
+              </div>
+            </div>
+            <div class="solution-diagram__flow" aria-hidden="true"><span></span></div>
+            <div class="solution-diagram__step solution-diagram__step--result">
+              <p class="solution-diagram__eyebrow">Résultat</p>
+              <div class="solution-diagram__stack">
+                <p>Agents qui réutilisent ce qu’ils ont appris</p>
+                <p>Preuve jusqu’à la source</p>
+                <p>Pilotage réel dans Observer / WorkspaceAssistant</p>
+              </div>
+            </div>
+          </div>
+          <p class="caption">Lecture simple&nbsp;: on passe d’une réponse isolée à une mémoire active qui alimente les agents et rend chaque sortie vérifiable.</p>
+          <p class="scene__next">La suite montre comment cette mémoire devient visible dans Observer, alimentable en RAG et exploitable dans WorkspaceAssistant.</p>
+        </div>
+      </section>
+
+      <!-- S2 Cerveau -->
+      <section class="scene" id="scene-cerveau" data-scene="2" data-scene-label="Cerveau" aria-labelledby="scene-cerveau-title">
+        <div class="scene__text">
+          <p class="scene__kicker">02</p>
+          <h2 class="scene__title" id="scene-cerveau-title">Observer littéralement le cerveau</h2>
+          <p>
+            Agents, tours, requêtes, réponses, concepts, preuves — un graphe vivant.
+            Sélectionnez un nœud&nbsp;: les liens cyan isolent sa provenance jusqu’à la source.
+          </p>
+          <div class="scene-dots" role="group" aria-label="Captures Observer">
+            <button type="button" class="scene-dots__btn" data-morph="0" aria-pressed="true" aria-label="Vue d’ensemble">1</button>
+            <button type="button" class="scene-dots__btn" data-morph="1" aria-pressed="false" aria-label="Sélection">2</button>
+            <button type="button" class="scene-dots__btn" data-morph="2" aria-pressed="false" aria-label="Traçabilité">3</button>
+            <button type="button" class="scene-dots__btn" data-morph="3" aria-pressed="false" aria-label="Inspecteur">4</button>
+          </div>
+          <p class="caption" id="morph-caption">Vue d’ensemble — ampleur du graphe (623 chunks).</p>
+        </div>
+        <div class="scene__media">
+          <div class="media-stage media-stage--morph" id="morph-stage">
+            <img data-morph-img class="is-active" src="assets/images/overview-dense-alt.webp" width="1280" height="622" alt="Vue d’ensemble dense du graphe Observer">
+            <img data-morph-img src="assets/images/select-reponse.webp" width="1280" height="622" alt="Sélection d’une réponse isolant les connexions en cyan" hidden>
+            <img data-morph-img src="assets/images/select-trace.webp" width="1280" height="622" alt="Traçabilité depuis une réponse vers les concepts" hidden>
+            <img data-morph-img src="assets/images/inspecteur.webp" width="1280" height="622" alt="Panneau inspecteur avec traçabilité jusqu’à la source" hidden>
+          </div>
+        </div>
+      </section>
+
+      <!-- S3 RAG -->
+      <section class="scene" id="scene-rag" data-scene="3" data-scene-label="RAG" aria-labelledby="scene-rag-title">
+        <div class="scene__text">
+          <p class="scene__kicker">03</p>
+          <h2 class="scene__title" id="scene-rag-title">Live RAG — du document aux concepts</h2>
+          <p>
+            Deux portes d’entrée&nbsp;: l’API et AIGestionObserver.
+            Découpage en chunks et concepts, mémoire long terme active, puis Live RAG à l’inférence.
+          </p>
+          <div class="toggle-bar" role="group" aria-label="Type de liens">
+            <button type="button" data-rag-toggle="wiki" aria-pressed="true">Wikilinks</button>
+            <button type="button" data-rag-toggle="semantic" aria-pressed="false">Sémantique</button>
+          </div>
+          <p class="caption" id="rag-toggle-caption">Wikilinks&nbsp;: relations structurelles explicites (traits pleins).</p>
+        </div>
+        <div class="scene__media">
+          <div class="media-stage toggle-stage">
+            <img id="rag-img-wiki" src="assets/images/volonaut-wiki.webp" width="1280" height="622" loading="lazy" alt="Document volonaut_airbike.pdf relié par des wikilinks">
+            <img id="rag-img-semantic" class="is-hidden" src="assets/images/volonaut-semantic.webp" width="1280" height="622" loading="lazy" alt="Même document avec liens sémantiques en pointillés">
+          </div>
+          <figure class="rag-vignette">
+            <img src="assets/images/rag-modal.webp" width="640" height="311" loading="lazy" alt="Modale Injection RAG">
+            <figcaption class="caption">Injection RAG depuis Observer.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- S4 Workspace -->
+      <section class="scene" id="scene-workspace" data-scene="4" data-scene-label="Workspace" aria-labelledby="scene-workspace-title">
+        <div class="scene__text">
+          <p class="scene__kicker">04</p>
+          <h2 class="scene__title" id="scene-workspace-title">WorkspaceAssistant — le framework en situation</h2>
+          <ul class="list-check">
+            <li>Analyse automatique du projet</li>
+            <li>Canvas lisible et actionnable</li>
+            <li>Navigation L1 → L3</li>
+            <li>Génération à la demande = anti dark-data</li>
+          </ul>
+          <div class="chapters" role="group" aria-label="Chapitres vidéo">
+            <button type="button" data-chapter="0" aria-pressed="true">Vue d’ensemble</button>
+            <button type="button" data-chapter="15" aria-pressed="false">Canvas</button>
+            <button type="button" data-chapter="45" aria-pressed="false">Drill-down</button>
+          </div>
+        </div>
+        <div class="scene__media">
+          <div class="video-shell">
+            <video id="workspace-video" controls preload="metadata" poster="assets/video/frames/frame-overview.webp">
+              <source src="assets/video/workspace-full.mp4" type="video/mp4">
+              Votre navigateur ne prend pas en charge la vidéo HTML5.
+            </video>
+          </div>
+          <div class="frame-grid frame-grid--compact">
+            <figure class="frame-card">
+              <img src="assets/video/frames/frame-overview.webp" width="640" height="311" loading="lazy" alt="Interface globale">
+              <figcaption>~0–15&nbsp;s</figcaption>
+            </figure>
+            <figure class="frame-card">
+              <img src="assets/video/frames/frame-canvas.webp" width="640" height="311" loading="lazy" alt="Canvas qui se peuple">
+              <figcaption>~15–45&nbsp;s</figcaption>
+            </figure>
+            <figure class="frame-card">
+              <img src="assets/video/frames/frame-drilldown.webp" width="640" height="311" loading="lazy" alt="Drill-down L1 vers L3">
+              <figcaption>~45–77&nbsp;s</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== SEUIL ===== -->
+    <section class="seuil" id="seuil" aria-labelledby="seuil-title">
+      <div class="seuil__inner">
+        <p class="seuil__kicker">Preuve</p>
+        <h2 class="seuil__title" id="seuil-title">
+          Ce que tu viens de voir tourne en local,<br>
+          sur <em>1 seule carte graphique</em>.
+        </h2>
+        <div class="seuil__badges" aria-hidden="true">
+          <span>1 GPU</span>
+          <span>Local</span>
+          <span>~77&nbsp;s démo</span>
+          <span>Coût API ≈ 0</span>
+        </div>
+        <a class="badge" href="#workspace-video">Démos 100% locales — 1 seule carte graphique</a>
+        <p class="seuil__note">
+          Argent, énergie, ressources, planète — pas seulement l’environnemental.
+          Ce n’est pas une promesse marketing&nbsp;: c’est l’Acte I ci-dessus.
+        </p>
+        <div class="counters" data-counters>
+          <div class="counter">
+            <span class="counter__value" data-count-to="623">0</span>
+            <span class="counter__label">chunks (projet lab)</span>
+          </div>
+          <div class="counter">
+            <span class="counter__value" data-count-to="859">0</span>
+            <span class="counter__label">liens sémantiques</span>
+          </div>
+          <div class="counter">
+            <span class="counter__value" data-count-to="155">0</span>
+            <span class="counter__label">chunks (session légère)</span>
+          </div>
+        </div>
+        <a class="seuil__next" href="#acte-comprendre">Comprendre comment ça marche →</a>
+      </div>
+    </section>
+
+    <!-- ===== ACTE II — Comprendre ===== -->
+    <div id="acte-comprendre" class="act act--comprendre" data-act="comprendre">
+      <p class="act__label">Acte II — Comprendre</p>
+
+      <!-- Mémoire -->
+      <section class="section section--calm" id="memoire" aria-labelledby="memoire-title">
+        <div class="section__inner">
+          <h2 class="section__title" id="memoire-title">Une mémoire persistante active, à chaque réponse</h2>
+          <p class="section__lead">
+            Orchestrateur d’agents IA avec mémoire utilisée à chaque réponse — pas stockée «&nbsp;au cas où&nbsp;».
+            Trois propriétés clés aujourd’hui&nbsp;:
+          </p>
+
+          <div class="flip-grid flip-grid--3" data-flip-cards>
+            <div class="flip-card">
+              <div class="flip-card__inner">
+                <div class="flip-card__face flip-card__front">
+                  <h3>Lisible par l’humain</h3>
+                  <p>Synthèse, source, lignes — pas un blob opaque.</p>
+                  <span class="flip-card__hint">cliquer</span>
+                </div>
+                <div class="flip-card__face flip-card__back">
+                  <h3>Exemple</h3>
+                  <p>«&nbsp;Architecture Hybride&nbsp;» → <code>architecture_hybride.md</code> lignes 21–93.</p>
+                </div>
+              </div>
+              <button type="button" class="flip-card__btn" aria-expanded="false" aria-label="Retourner la carte Lisible"></button>
+            </div>
+            <div class="flip-card">
+              <div class="flip-card__inner">
+                <div class="flip-card__face flip-card__front">
+                  <h3>Modifiable</h3>
+                  <p>Corrigez une entrée comme une note — l’agent s’aligne.</p>
+                  <span class="flip-card__hint">cliquer</span>
+                </div>
+                <div class="flip-card__face flip-card__back">
+                  <h3>Exemple</h3>
+                  <p>Hypothèse incertaine → preuve confirmée, importance 1.00 — sans réentraîner.</p>
+                </div>
+              </div>
+              <button type="button" class="flip-card__btn" aria-expanded="false" aria-label="Retourner la carte Modifiable"></button>
+            </div>
+            <div class="flip-card">
+              <div class="flip-card__inner">
+                <div class="flip-card__face flip-card__front">
+                  <h3>Alimentable en RAG</h3>
+                  <p>Documents et chunks dans le vault — Live RAG aux concepts.</p>
+                  <span class="flip-card__hint">cliquer</span>
+                </div>
+                <div class="flip-card__face flip-card__back">
+                  <h3>Exemple</h3>
+                  <p>Un PDF injecté devient nœud document + chunks reliés aux concepts.</p>
+                </div>
+              </div>
+              <button type="button" class="flip-card__btn" aria-expanded="false" aria-label="Retourner la carte RAG"></button>
+            </div>
+          </div>
+
+          <p class="concept-key">
+            Donner les capacités d’un modèle haut de gamme à un modèle petit ou moyen,
+            grâce à une mémoire intelligente et dynamique.
+          </p>
+
+          <h3 class="subsection-title">Traçabilité — essayez le graphe</h3>
+          <p class="section__lead" style="margin-bottom:1rem">
+            Survolez ou sélectionnez un nœud — le panneau reproduit l’inspecteur Observer.
+          </p>
+          <div class="mini-graph-wrap">
+            <div class="mini-graph" id="mini-graph" role="img" aria-label="Graphe interactif simplifié d’une session agent"></div>
+            <aside class="inspector" id="inspector" aria-live="polite">
+              <p class="inspector__title">Observer / Inspecteur</p>
+              <p class="inspector__placeholder">Cliquez un nœud pour voir sa provenance.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Agents -->
+      <section class="section section--calm" id="fonctionnement" aria-labelledby="fonctionnement-title">
+        <div class="section__inner">
+          <h2 class="section__title" id="fonctionnement-title">Agents, subagents, projets</h2>
+          <p class="section__lead">
+            Un <strong>agent</strong> = LLM + mémoire persistante + contexte + documentation + outils / subagents.
+          </p>
+
+          <div class="agent-diagram" role="group" aria-label="Modes d’agent">
+            <button type="button" class="agent-block" data-agent="standalone" aria-pressed="true">
+              <h3>Agent standalone</h3>
+              <p>Mémoire propre, isolée.</p>
+            </button>
+            <button type="button" class="agent-block" data-agent="projet" aria-pressed="false">
+              <h3>Agent en projet</h3>
+              <p>Mémoire partagée entre agents.</p>
+            </button>
+            <button type="button" class="agent-block" data-agent="subagent" aria-pressed="false">
+              <h3>Subagent</h3>
+              <p>LLM appelé comme un outil.</p>
+            </button>
+          </div>
+          <div class="agent-legend" id="agent-legend" role="status" aria-live="polite">
+            <strong>Standalone&nbsp;:</strong> chaque agent possède sa propre chaîne de sessions — cluster séparé dans la vue globale.
+          </div>
+
+          <figure class="media-frame">
+            <img src="assets/images/overview-dense.webp" width="1280" height="622" loading="lazy" alt="Vue globale avec architecte_biblio et dev_biblio">
+            <figcaption class="caption">Deux agents du projet <code>lab</code> — sessions distinctes, mémoire de projet partagée.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Pour les devs -->
+      <section class="section section--calm" id="devs" aria-labelledby="devs-title">
+        <div class="section__inner">
+          <h2 class="section__title" id="devs-title">Pour les développeurs</h2>
+          <p class="section__lead">
+            CLI pour discuter et créer à la volée&nbsp;; dépendance Python pour déclarer agents, outils, projets et injecter via l’API.
+          </p>
+
+          <div class="tabs" role="tablist" aria-label="Mode d’usage">
+            <button type="button" role="tab" id="tab-cli" aria-controls="panel-cli" aria-selected="true">CLI</button>
+            <button type="button" role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false">Python</button>
+          </div>
+          <div class="code-panel is-active" role="tabpanel" id="panel-cli" aria-labelledby="tab-cli">
+<pre><span class="cmt"># Session live + création d’agent</span>
+$ aigestion chat --project lab
+$ aigestion agent create architecte_biblio \
+    --memory project --model small-local
+
+<span class="cmt"># Injection document dans le vault</span>
+$ aigestion rag inject ./docs/spec.pdf --project lab</pre>
+          </div>
+          <div class="code-panel" role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden>
+<pre><span class="kw">from</span> aigestion <span class="kw">import</span> Project, Agent, SubAgent
+
+project = Project(<span class="str">"lab"</span>)
+arch = Agent(<span class="str">"architecte_biblio"</span>, memory=<span class="str">"shared"</span>)
+dev = Agent(<span class="str">"dev_biblio"</span>, memory=<span class="str">"shared"</span>)
+lint = SubAgent(<span class="str">"lint_review"</span>)  <span class="cmt"># outil LLM</span>
+
+project.register(arch, dev)
+reply = arch.ask(<span class="str">"Propose une migration progressive"</span>)
+project.rag.inject(<span class="str">"spec.pdf"</span>)
+graph = project.observe(session=<span class="str">"global"</span>)</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Philosophie -->
+      <section class="section section--calm" id="philosophie" aria-labelledby="philosophie-title">
+        <div class="section__inner">
+          <h2 class="section__title" id="philosophie-title">Quatre piliers</h2>
+          <p class="section__lead">Écoconception, accessibilité, contrôle, fiabilité — le socle du framework.</p>
+          <div class="philo-grid">
+            <article class="philo-block" data-reveal>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>
+              <h3>Écoconception / optimisation</h3>
+              <p>Gestion fine des données, des flux et des ressources, adaptée à l’usage réel — pas à la démo marketing.</p>
+            </article>
+            <article class="philo-block" data-reveal>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+              <h3>Accessibilité</h3>
+              <p>Simplicité maximale sans sacrifier la fonctionnalité — interfaces lisibles, actions explicites.</p>
+            </article>
+            <article class="philo-block" data-reveal>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <h3>Contrôle total utilisateur</h3>
+              <p>Sur les données et sur les LLM — rare dans l’écosystème actuel. Rien n’est une boîte noire forcée.</p>
+            </article>
+            <article class="philo-block" data-reveal>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+              <h3>Fiabilité</h3>
+              <p>Conçu dès l’origine contre l’hallucination, grâce à la traçabilité mémoire et aux preuves observables.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Roadmap -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section__inner">
+        <p class="section__label">Feuille de route</p>
+        <h2 class="section__title" id="roadmap-title">Bêta aujourd’hui — suite demain</h2>
+
+        <div class="timeline timeline--3">
+          <div class="timeline__item timeline__item--now">
+            <p class="timeline__tag">Aujourd’hui</p>
+            <h3>Phase bêta</h3>
+            <p>Framework, Observer, WorkspaceAssistant&nbsp;: opérationnels en local, en consolidation.</p>
+          </div>
+          <div class="timeline__item timeline__item--next">
+            <p class="timeline__tag">Prochaine version</p>
+            <h3>Assistant / guide de RAG</h3>
+            <ul>
+              <li>Injection + vérification + annotation</li>
+              <li>Accès à ce qui a été injecté</li>
+              <li>Tags (confidentialité, agents, utilisateurs)</li>
+            </ul>
+          </div>
+          <div class="timeline__item timeline__item--dev">
+            <p class="timeline__tag">En développement</p>
+            <h3>Multimodalité native</h3>
+            <p>
+              Vision (image / vidéo) et audio-to-texte au niveau du framework,
+              indépendamment du modèle — <strong>pas encore livré</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap-compare">
+          <figure>
+            <div class="media-frame">
+              <img src="assets/images/rag-modal.webp" width="1280" height="622" loading="lazy" alt="Modale d’injection RAG actuelle">
+            </div>
+            <figcaption class="caption">Aujourd’hui — injection RAG simple.</figcaption>
+          </figure>
+          <div class="wireframe" aria-label="Wireframe de la prochaine interface RAG">
+            <p class="wireframe__title">Demain — guide RAG + tags</p>
+            <div class="wireframe__field" style="width:70%"></div>
+            <div class="wireframe__field" style="width:90%"></div>
+            <div class="wireframe__field" style="width:55%"></div>
+            <div class="wireframe__tags">
+              <span>confidentialité</span>
+              <span>agents autorisés</span>
+              <span>utilisateurs</span>
+              <span>vérifié ✓</span>
+            </div>
+            <div class="wireframe__btn"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="site-footer__inner">
+      <div class="site-footer__profile">
+        <p class="site-footer__eyebrow">Contact</p>
+        <strong><button type="button" class="site-footer__profile-link" data-open-profile>Ferréol MONTANARO</button></strong>
+        <p class="caption" style="margin-top:0.35rem">Mémoire IA vivante, lisible, sous contrôle.</p>
+        <button type="button" class="site-footer__profile-btn" data-open-profile>Mon profil</button>
+      </div>
+      <nav aria-label="Liens footer" class="site-footer__contacts">
+        <a href="mailto:ferreol.mnt@gmail.com" id="link-contact" class="contact-card">
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+          </span>
+          <span class="contact-card__body">
+            <span class="contact-card__label">Mail</span>
+            <span class="contact-card__value">ferreol.mnt@gmail.com</span>
+          </span>
+        </a>
+        <a href="https://linkedin.com/in/ferreol-montanaro" id="link-linkedin" class="contact-card" target="_blank" rel="noreferrer">
+          <span class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M6.5 8.5v9"/><path d="M6.5 5.5h.01"/><path d="M10 8.5v9"/><path d="M10 11.8c0-2 1.2-3.3 3.1-3.3 1.7 0 2.9 1.2 2.9 3.5v5.5"/><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/></svg>
+          </span>
+          <span class="contact-card__body">
+            <span class="contact-card__label">LinkedIn</span>
+            <span class="contact-card__value">linkedin.com/in/ferreol-montanaro</span>
+          </span>
+        </a>
+      </nav>
+      <a href="#hero" class="site-footer__backtotop">Haut de page</a>
+      <p class="site-footer__note">
+        Site conçu selon les mêmes principes d’écoconception que le projet qu’il présente.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

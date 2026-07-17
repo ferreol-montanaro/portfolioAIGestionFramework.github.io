@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 88">
+  <rect width="240" height="88" fill="#ffffff"/>
+  <path d="M20 18l20-10 20 10v20L40 48 20 38z" fill="#173f8a"/>
+  <path d="M20 38l20 10v20L20 58z" fill="#1f67b4"/>
+  <path d="M60 18l-20-10v20l20 10z" fill="#f14646"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#19305c">
+    <text x="74" y="22" font-size="13">Universite Toulouse</text>
+    <text x="74" y="34" font-size="13">Jean Jaures</text>
+    <text x="24" y="64" font-size="42" font-weight="700">iut</text>
+  </g>
+  <text x="136" y="46" font-size="18" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#e53935">BLAGNAC</text>
+  <rect x="0" y="72" width="240" height="8" fill="#e9edf5"/>
+  <text x="8" y="84" font-size="8" font-family="Arial, Helvetica, sans-serif" letter-spacing="1" fill="#2a3a56">INSTITUT UNIVERSITAIRE DE TECHNOLOGIE</text>
+</svg>
